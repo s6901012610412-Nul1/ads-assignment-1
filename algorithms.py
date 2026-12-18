@@ -16,14 +16,14 @@ def sum_divisible_in_range(low: int, high: int, k: int) -> int:
     return count * (first + last) // 2
 
 def find_balance_point(weights: list[int]) -> int:
-    total_weight = sum(weights)
-    left_weight = 0
-
-    for i, weight in enumerate(weights):
-        right_weight = total_weight - left_weight - weight
-        if left_weight == right_weight:
+    total = sum(weights)
+    left_sum = 0
+    for i, value in enumerate(weights):
+        right_sum = total - left_sum - value
+        if left_sum == right_sum:
             return i
-        left_weight += weight
+        left_sum += value
+    return -1
     
 
 
