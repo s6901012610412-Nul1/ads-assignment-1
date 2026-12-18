@@ -3,16 +3,17 @@ from __future__ import annotations
 
 def sum_divisible_in_range(low: int, high: int, k: int) -> int:
     if k <= 0:
-        raise ValueError("k must be a positive integer")
+        raise ValueError("k must be greater than 0")
     if low > high:
         return 0
+    
+    first = -(-low // k) * k
+    last = (high // k) * k
 
-    def sum_up_to(n: int) -> int:
-        m = n // k
-        return k * (m * (m + 1) // 2)
-
-    return sum_up_to(high) - sum_up_to(low - 1)
-
+    if first > last:
+        return 0
+    count = (last - first) // k + 1
+    return count * (first + last) // 2
 
 def find_balance_point(weights: list[int]) -> int:
     total_weight = sum(weights)
